@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+
+const articles = await getCollection("blog");
+articles.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog de test du Pinterest Content Hub</title>
+  </head>
+  <body>
+    <h1>Blog de test du Pinterest Content Hub</h1>
+    <p>Dépôt jetable : il ne sert qu'à vérifier la publication du Hub.</p>
+    <ul>
+      {
+        articles.map((article) => (
+          <li>
+            <a href={`/${article.id}`}>{article.data.title}</a>
+            <small> — {article.data.pubDate.toISOString().slice(0, 10)}</small>
+          </li>
+        ))
+      }
+    </ul>
+  </body>
+</html>
